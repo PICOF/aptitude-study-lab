@@ -37,9 +37,10 @@ function syncCompanyNavigation(){
   document.body.dataset.company=company;
   const section=scopeSection(scope);
   for(const [id,type] of [['company-nav','culture'],['professional-nav','professional']]){const group=$('#'+id);if(group){group.open=section===type;$('summary',group).classList.toggle('active',section===type);}}
+  const writingCurriculum=$('[data-company-curriculum="shenlun"]');if(writingCurriculum)writingCurriculum.open=scope==='shenlun';
   const currentCurriculum=$('[data-company-curriculum="current"]');if(currentCurriculum)currentCurriculum.open=scope==='current';
   const generalExam=$(`.sidebar a[href="${prefix}exam.html"]`);if(generalExam)generalExam.classList.toggle('active',!company);
-  $$('.top-nav a').forEach(link=>{const href=link.getAttribute('href');if(['culture.html','professional.html','current-affairs.html'].some(route=>href===prefix+route)){if(href===prefix+({culture:'culture.html',professional:'professional.html',current:'current-affairs.html'}[section]))link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}});
+  $$('.top-nav a').forEach(link=>{const href=link.getAttribute('href');if(['culture.html','professional.html','current-affairs.html','shenlun.html'].some(route=>href===prefix+route)){if(href===prefix+({culture:'culture.html',professional:'professional.html',current:'current-affairs.html',shenlun:'shenlun.html'}[section]))link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}});
   $$('[data-company-link]').forEach(link=>{const selected=link.dataset.companyLink===company;link.classList.toggle('selected-company',selected);if(selected)link.setAttribute('aria-current','true');else link.removeAttribute('aria-current');});
   $$('[data-company-tools]').forEach(tools=>{const selected=tools.dataset.companyTools===company;tools.hidden=!selected;$$('[data-company-action]',tools).forEach(link=>{const current=selected&&link.dataset.companyAction==='exam';if(current)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});});
   const title=$('#exam-page-title'),description=$('#exam-page-description');

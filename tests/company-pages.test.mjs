@@ -21,10 +21,12 @@ test('扩展题库允许迁移旧版本，原有精简范围与旧题面保持�
   const data=JSON.parse(files.get('assets/exam-data.json'));
   assert(data.compatibleVersions.includes('908424273982'));
   const legacy=['guoxin','cosco','current'];
-  assert.equal(data.questions.filter(q=>legacy.includes(q.scope)).length,204);
-  assert.equal(data.lessons.filter(l=>legacy.includes(l.scope)).length,68);
-  assert.equal(data.study.lessons.filter(l=>legacy.includes(l.scope)).length,29);
-  assert.equal(data.study.questionIds.filter(id=>data.questions.some(q=>q.id===id&&legacy.includes(q.scope))).length,91);
+  const oldLesson=l=>!/^cu-(29|30|31|32)$/.test(l.id);
+  const oldQuestion=q=>!/^cu-(29|30|31|32)-/.test(q.id);
+  assert.equal(data.questions.filter(q=>legacy.includes(q.scope)&&oldQuestion(q)).length,204);
+  assert.equal(data.lessons.filter(l=>legacy.includes(l.scope)&&oldLesson(l)).length,68);
+  assert.equal(data.study.lessons.filter(l=>legacy.includes(l.scope)&&oldLesson(l)).length,29);
+  assert.equal(data.study.questionIds.filter(id=>data.questions.some(q=>q.id===id&&legacy.includes(q.scope)&&oldQuestion(q))).length,91);
   assert.equal(Object.keys(data.study.explanations).length,28);
   assert(!data.study.explanations['co-q031'].includes('四个领航'));
   assert(!data.study.explanations['gx-q031'].includes('投资观'));

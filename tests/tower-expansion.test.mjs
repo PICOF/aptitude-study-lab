@@ -11,10 +11,12 @@ renderExams({page:(title,body,opts)=>{contexts.set(title,opts);return body;},wri
 const data=JSON.parse(files.get('assets/exam-data.json')),focus=createFocusView(data);
 const draft=(scope)=>{const qs=data.questions.filter(q=>q.scope===scope).slice(0,3);return {...makePaper(qs,{shuffle:false}),id:'draft-'+scope,title:scope,scope,answers:{[qs[0].id]:qs[0].answer},startedAt:1,position:1,marked:[]};};
 
-test('新增内容不修改原有三库，版本迁移依据确为原发布内容',()=>{
-  const original=loadExams().filter(b=>['guoxin','cosco','current'].includes(b.id));
-  const hash=crypto.createHash('sha256').update(JSON.stringify(original)).digest('hex').slice(0,12);
-  assert.equal(hash,'908424273982');assert(data.compatibleVersions.includes(hash));assert.notEqual(data.version,hash);
+test('新增内容完整保留三库原有题目，版本迁移依据确为原发布清单',()=>{
+  const release=JSON.parse(fs.readFileSync('content/exam-compatible-versions.json','utf8')).find(r=>r.version==='908424273982');
+  const originalQuestions=loadExams().flatMap(b=>b.questions.map(q=>({...q,scope:b.id})));
+  const preserved=release.questionIds.map(id=>originalQuestions.find(q=>q.id===id));
+  assert.equal(crypto.createHash('sha256').update(JSON.stringify(preserved)).digest('hex'),release.questionHash);
+  const hash=release.version;assert(data.compatibleVersions.includes(hash));assert.notEqual(data.version,hash);
   const paper=draft('guoxin'),finished={...paper,id:'finished',finishedAt:2};
   const state=sanitizeState({version:hash,attempts:{guoxin:paper},history:[finished],wrong:[paper.questionIds[1]],read:['gx-core-01']},data.version,data.compatibleVersions);
   assert.equal(state.version,data.version);assert.deepEqual(state.attempts.guoxin,paper);assert.equal(state.history[0].id,'finished');
