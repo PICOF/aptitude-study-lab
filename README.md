@@ -45,6 +45,13 @@
 
 新增题库位于 `content/exam-cnooc.json`、`exam-rongtong.json`、`exam-shenlun.json`，材料与量表位于 `content/shenlun-practice.json`。`tests/nov-expansion.test.mjs` 检查新范围隔离、历史迁移、字数、量表、提交快照和损坏备份校验。
 
+### 2026-11-06：浙江交通集团
+
+- `culture-zjci.html`：5组知识与25道原创变式题，覆盖集团身份、12334文化体系、三铁三同、四立价值观、1+4业务布局。
+- 文化口径依据官网2026年8月发布的《2025年度社会责任报告》PDF第4页（印刷页码3），已核对图示；搜题平台中的不同表述仅作版本辨析，不认定为校招真题。
+- 时政新增AI稽核员、隧道智能安全绿色运维两组8题；`exam.html?scope=current&preset=zjci-current` 将其与已有AI就业政策组合成12题专项。
+- 扩展兼容上一版 `44d3c5f1e0af` 的客观题草稿、成绩与错题；申论写作存储保持独立。沿用手机导航、整套批改和重复训练。
+
 需要 Node.js 20+；数值校验使用 Python 3 标准库。
 
 ```sh

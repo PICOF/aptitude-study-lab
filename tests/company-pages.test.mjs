@@ -21,8 +21,8 @@ test('扩展题库允许迁移旧版本，原有精简范围与旧题面保持�
   const data=JSON.parse(files.get('assets/exam-data.json'));
   assert(data.compatibleVersions.includes('908424273982'));
   const legacy=['guoxin','cosco','current'];
-  const oldLesson=l=>!/^cu-(29|30|31|32)$/.test(l.id);
-  const oldQuestion=q=>!/^cu-(29|30|31|32)-/.test(q.id);
+  const oldLesson=l=>!/^cu-(29|30|31|32|33|34)$/.test(l.id);
+  const oldQuestion=q=>!/^cu-(29|30|31|32|33|34)-/.test(q.id);
   assert.equal(data.questions.filter(q=>legacy.includes(q.scope)&&oldQuestion(q)).length,204);
   assert.equal(data.lessons.filter(l=>legacy.includes(l.scope)&&oldLesson(l)).length,68);
   assert.equal(data.study.lessons.filter(l=>legacy.includes(l.scope)&&oldLesson(l)).length,29);
